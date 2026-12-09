@@ -102,12 +102,12 @@ def build_image_content(image, question, detail="auto"):
     if detail not in {"auto", "low", "high"}:
         raise ValueError("課堂只選auto、low、high")
 
-    # TODO A：
-    # 1. 用base64.b64encode把image["bytes"]編碼，再.decode("ascii")變成字串（不要直接decode原始bytes）。
-    # 2. 組成data URL：data:{image["mime_type"]};base64,{編碼後的字串}
-    # 3. 回傳兩個dict的list：先{"type": "input_text", "text": question}，
-    #    再{"type": "input_image", "image_url": data_url, "detail": detail}。
-    raise NotImplementedError("請完成TODO A：文字與圖片content")
+    encoded_image = base64.b64encode(image["bytes"]).decode("ascii")
+    data_url = f'data:{image["mime_type"]};base64,{encoded_image}'
+    return [
+        {"type": "input_text", "text": question},
+        {"type": "input_image", "image_url": data_url, "detail": detail},
+    ]
 
 
 def summarize_content(content):
